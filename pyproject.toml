@@ -1,0 +1,22 @@
+[project]
+name = "codex-host"
+version = "0.1.0"
+description = "Host giao diện web cho Codex qua codex app-server"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.scripts]
+codex-host = "codex_host.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["codex_host*"]
+
+[tool.setuptools.package-data]
+codex_host = ["static/*"]
